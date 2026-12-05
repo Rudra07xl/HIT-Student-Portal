@@ -1,16 +1,22 @@
 import mysql.connector as mysql
 import sys
 
-try:
-    connectionObject = mysql.connect(
-            host = "localhost",
-            user = "root",
-            password = "Rudra",
-            database = "hit_student_portal"
-        )
-except:
-    print("Database connection failed")
-    sys.exit()
+def main():
+    try:
+        connectionObject = mysql.connect(
+                host = "localhost",
+                user = "root",
+                password = "Rudra",
+                database = "hit_student_portal"
+            )
+
+        if connectionObject.is_connected():
+            cursor = connectionObject.cursor()
+    except:
+        print("Database connection failed")
+        sys.exit()
+
+    loginScreen()
 
 def loginScreen():
     print("+------------------------------------+")
@@ -87,6 +93,6 @@ def registerDashboard():
 
 if __name__ == "__main__":
     
-    loginScreen()
+    main()
 
     
