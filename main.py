@@ -1,4 +1,16 @@
 import mysql.connector as mysql
+import sys
+
+try:
+    connectionObject = mysql.connect(
+            host = "localhost",
+            user = "root",
+            password = "Rudra",
+            database = "hit_student_portal"
+        )
+except:
+    print("Database connection failed")
+    sys.exit()
 
 def loginScreen():
     print("+------------------------------------+")
