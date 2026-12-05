@@ -1,14 +1,14 @@
 import mysql.connector as mysql
 
 def loginScreen():
-    printf("+------------------------------------+")
-    printf("|                Login               |")
-    printf("+------------------------------------+")
-    printf("|    Enter 1 for New Admission       |")
-    printf("|    Enter 2 for Existing Student    |")
-    printf("+------------------------------------+")
+    print("+------------------------------------+")
+    print("|                Login               |")
+    print("+------------------------------------+")
+    print("|    Enter 1 for New Admission       |")
+    print("|    Enter 2 for Existing Student    |")
+    print("+------------------------------------+")
 
-    choice = input()
+    choice = int(input())
 
     match choice:
         case 1:
@@ -30,21 +30,24 @@ def authentication():
     else:
         print("Wrong Password or User ID")
 
-def userDashboard():
-    printf("+---------------------------------------------+")
-    printf("|         User Dashboard                      |")
-    printf("+---------------------------------------------+")
-    printf("|    Enter 1 for Online Payment               |")
-    printf("|    Enter 2 for Acknowlegment                |")
-    printf("|    Enter 3 for Class test admit             |")
-    printf("|    Enter 4 for Fee reciept generation       |")
-    printf("|    Enter 5 for Loan details entry           |")
-    printf("|    Enter 6 for Coming Soon                  |")
-    printf("|    Enter 7 for Coming Soon                  |")
-    printf("|    Enter 8 for Placement data fillup        |")
-    printf("+---------------------------------------------+")
+def userAuthentication(userId, password):
+    pass
 
-    choice = input()
+def userDashboard():
+    print("+---------------------------------------------+")
+    print("|         User Dashboard                      |")
+    print("+---------------------------------------------+")
+    print("|    Enter 1 for Online Payment               |")
+    print("|    Enter 2 for Acknowlegment                |")
+    print("|    Enter 3 for Class test admit             |")
+    print("|    Enter 4 for Fee reciept generation       |")
+    print("|    Enter 5 for Loan details entry           |")
+    print("|    Enter 6 for Coming Soon                  |")
+    print("|    Enter 7 for Coming Soon                  |")
+    print("|    Enter 8 for Placement data fillup        |")
+    print("+---------------------------------------------+")
+
+    choice = int(input())
 
     match choice:
         case 1:
