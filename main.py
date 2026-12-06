@@ -41,7 +41,7 @@ def loginScreen():
 
 def authentication(userChoice):
     course = input("Enter course: ")
-    userId = input("Enter userId: ")
+    userId = input("Enter userId or phone number: ")
     password = input("Enter password: ")
 
     isAuthentic = userAuthentication(userId, password)
@@ -56,7 +56,14 @@ def authentication(userChoice):
         userDashboard()
 
 def userAuthentication(userId, password):
-    return 1
+    query = "SELECT * FROM users WHERE phone = %s AND password = %s"
+    cursor.execute(query, (userId, password))
+
+    user = cursor.fetchone()
+
+    if user:
+        return True
+    return False
 
 def userDashboard():
     print("+---------------------------------------------+")
