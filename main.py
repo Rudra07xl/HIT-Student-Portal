@@ -24,32 +24,39 @@ def loginScreen():
     print("+------------------------------------+")
     print("|    Enter 1 for New Admission       |")
     print("|    Enter 2 for Existing Student    |")
+    print("|    Enter 3 for Register Student    |")
     print("+------------------------------------+")
 
     choice = int(input())
 
     match choice:
         case 1:
-            registerDashboard()
+            authentication(choice)
         case 2:
-            authentication()
+            authentication(choice)
+        case 3:
+            registerDashboard()
         case _:
             print("Invalid Choice")
 
-def authentication():
-    course = input()
-    userId = input()
-    password = input()
+def authentication(userChoice):
+    course = input("Enter course: ")
+    userId = input("Enter userId: ")
+    password = input("Enter password: ")
 
     isAuthentic = userAuthentication(userId, password)
 
-    if isAuthentic:
-        userDashboard()
-    else:
+    if not isAuthentic:
         print("Wrong Password or User ID")
+        return
+
+    if userChoice == 1:
+        newAdmissionDashboard()
+    if userChoice == 2:
+        userDashboard()
 
 def userAuthentication(userId, password):
-    pass
+    return 1
 
 def userDashboard():
     print("+---------------------------------------------+")
@@ -86,19 +93,26 @@ def userDashboard():
             placementDataFillup()
         case _:
             print("Invalid Input")
+
+def newAdmissionDashboard():
+    pass
             
-
 def registerDashboard():
-    userId = input("Enter User Id: ")
-    name = input("Enter full name: ")
-    email = input("Enter email address: ")
-    phone = input("Enter phone number: ")
-    password = input("Enter password: ")
+    try:
+        name = input("Enter full name: ")
+        phone = input("Enter phone number: ")
+        course = input("Enter course: ")
+        admissionType = input("Admission through: ")
+        enterenceRoll = input("Enter enterence roll number: ")
+        password = input("Enter password: ")
 
-    query = "INSERT INTO students VALUES (%s, %s, %s, %s, %s)"
-    cursor.execute(query,(userId, name, email, phone, password))
-    connectionObject.commit()
-
+        query = "INSERT INTO users (name, phone, course, admission_type, entrance_roll, password) VALUES (%s, %s, %s, %s, %s, %s)"
+        cursor.execute(query,(name, phone, course, admissionType, enterenceRoll, password))
+        
+        connectionObject.commit()
+    except:
+        print("Registration Failed")
+        
 if __name__ == "__main__":
 
     main()
