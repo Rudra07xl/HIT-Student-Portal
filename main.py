@@ -27,12 +27,10 @@ def loginScreen():
     print("|    Enter 3 for Register Student    |")
     print("+------------------------------------+")
 
-    choice = int(input())
+    choice = int(input("Enter your choice: "))
 
     match choice:
-        case 1:
-            authentication(choice)
-        case 2:
+        case 1 | 2:
             authentication(choice)
         case 3:
             registerDashboard()
@@ -51,9 +49,9 @@ def authentication(userChoice):
         return
 
     if userChoice == 1:
-        newAdmissionDashboard()
+        newAdmissionDashboard(userId)
     if userChoice == 2:
-        userDashboard()
+        userDashboard(userId)
 
 def userAuthentication(userId, password):
     query = "SELECT * FROM users WHERE phone = %s AND password = %s"
@@ -65,7 +63,7 @@ def userAuthentication(userId, password):
         return True
     return False
 
-def userDashboard():
+def userDashboard(userId):
     print("+---------------------------------------------+")
     print("|         User Dashboard                      |")
     print("+---------------------------------------------+")
@@ -79,29 +77,29 @@ def userDashboard():
     print("|    Enter 8 for Placement data fillup        |")
     print("+---------------------------------------------+")
 
-    choice = int(input())
+    choice = int(input("Enter your choice: "))
 
     match choice:
         case 1:
-            onlinePayment()
+            onlinePayment(userId)
         case 2:
-            acknowlegment()
+            acknowlegment(userId)
         case 3:
-            classTestAdmit()
+            classTestAdmit(userId)
         case 4:
-            feeRecieptGeneration()
+            feeRecieptGeneration(userId)
         case 5:
-            loanDetailsEntry()
+            loanDetailsEntry(userId)
         case 6:
             pass
         case 7:
             pass
         case 8:
-            placementDataFillup()
+            placementDataFillup(userId)
         case _:
             print("Invalid Input")
 
-def newAdmissionDashboard():
+def newAdmissionDashboard(userId):
     pass
             
 def registerDashboard():
@@ -119,9 +117,20 @@ def registerDashboard():
         connectionObject.commit()
     except:
         print("Registration Failed")
+
+def onlinePayment(userId):
+    pass
+def acknowlegment(userId):
+    pass
+def classTestAdmit(userId):
+    pass
+def feeRecieptGeneration(userId):
+    pass
+def loanDetailsEntry(userId):
+    pass
+def placementDataFillup(userId):
+    pass
         
 if __name__ == "__main__":
 
     main()
-
-    
