@@ -65,7 +65,7 @@ def userAuthentication(userId, password):
 
 def userDashboard(userId):
     print("+---------------------------------------------+")
-    print("|         User Dashboard                      |")
+    print("|             User Dashboard                  |")
     print("+---------------------------------------------+")
     print("|    Enter 1 for Online Payment               |")
     print("|    Enter 2 for Acknowlegment                |")
@@ -100,7 +100,34 @@ def userDashboard(userId):
             print("Invalid Input")
 
 def newAdmissionDashboard(userId):
-    pass
+    print("+---------------------------------------------+")
+    print("|         New Admission Dashboard             |")
+    print("+---------------------------------------------+")
+    print("|    Enter 1 for Add/Edit application         |")
+    print("|    Enter 2 for Online payment               |")
+    print("|    Enter 3 for Download application         |")
+    print("|    Enter 4 for Fee reciept Generation       |")
+    print("|    Enter 5 for Application reciept download |")
+    print("|    Enter 6 for Payment reciept download     |")
+    print("+---------------------------------------------+")
+
+    choice = int(input("Enter your choice: "))
+
+    match choice:
+        case 1:
+            modifyApplication(userId)
+        case 2:
+            onlinePayment(userId)
+        case 3:
+            downloadApplication(userId)
+        case 4:
+            feeRecieptGeneration(userId)
+        case 5:
+            applicationReciept(userId)
+        case 6:
+            paymentReciept(userId)
+        case _:
+            print("Invalid Input")
             
 def registerDashboard():
     try:
@@ -130,7 +157,16 @@ def loanDetailsEntry(userId):
     pass
 def placementDataFillup(userId):
     pass
-        
+
+def modifyApplication(userId):
+    pass
+def downloadApplication(userId):
+    pass
+def applicationReciept(userId):
+    pass
+def paymentReciept(userId):
+    pass
+
 if __name__ == "__main__":
 
     main()
