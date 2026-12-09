@@ -5,7 +5,7 @@ try:
     connectionObject = mysql.connect(
             host = "localhost",
             user = "root",
-            password = "Rudra",
+            password = "",
             database = "hit_student_portal"
         )
 
@@ -42,7 +42,7 @@ def authentication(userChoice):
     userId = input("Enter userId or phone number: ")
     password = input("Enter password: ")
 
-    isAuthentic = userAuthentication(userId, password)
+    isAuthentic = userAuthentication(userId, password, userChoice)
 
     if not isAuthentic:
         print("Wrong Password or User ID")
@@ -50,11 +50,14 @@ def authentication(userChoice):
 
     if userChoice == 1:
         newAdmissionDashboard(userId)
-    if userChoice == 2:
+    elif userChoice == 2:
         userDashboard(userId)
 
-def userAuthentication(userId, password):
-    query = "SELECT * FROM users WHERE phone = %s AND password = %s"
+def userAuthentication(userId, password, userChoice):
+    if userChoice == 1:
+        query = "SELECT * FROM users WHERE phone = %s AND password = %s"
+    elif userChoice == 2:
+        query = "SELECT * FROM students WHERE phone = %s AND password = %s"
     cursor.execute(query, (userId, password))
 
     user = cursor.fetchone()
